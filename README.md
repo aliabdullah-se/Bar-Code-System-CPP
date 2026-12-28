@@ -16,6 +16,17 @@
 
 ---
 
+## Reviewer quick start
+
+| Goal | Start here | Follow up |
+| --- | --- | --- |
+| Run the application | [Build guide](docs/increment-2/build.md) | [Demo walkthrough](docs/increment-2/demo.md) |
+| Trace a purchase | [Cart and stock](docs/increment-2/cart-and-stock.md) | [Checkout](docs/increment-2/checkout.md) and [billing](docs/increment-2/billing.md) |
+| Review a scan | [Worked EAN-8 example](docs/increment-2/presentation/ean8-worked-example.md) | [Scanner results](docs/evaluation/scanner-results.md) |
+| Reproduce a finding | [Manual checks](docs/evaluation/manual-testing.md) | [Backend file map](docs/evaluation/backend-file-map.md) |
+
+Use a disposable copy of the sample data for a checkout demonstration. Compare the stock quantity and order history before and after the sale.
+
 ## 📌 Project Overview
 
 **BarcodeHub** is a C++ desktop application being developed as a barcode-based Point of Sale (POS) system.
