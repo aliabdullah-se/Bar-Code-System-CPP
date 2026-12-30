@@ -40,7 +40,7 @@ Makefile
 
 *.obj
 *.o
-*.exe
+*.[eE][xX][eE]
 *.dll
 *.lib
 *.a
@@ -72,3 +72,26 @@ out/
 Thumbs.db
 Desktop.ini
 build/
+
+# Local executables and desktop files
+[Dd]esktop.ini
+.DS_Store
+
+# Editor state and temporary files
+*.swp
+*.swo
+*~
+.idea/workspace.xml
+
+# Local builds and compiler output
+/build/
+*.gch
+*.dmp
+*.exp
+tempCodeRunnerFile.cpp
+
+# Local CMake and Qt settings
+/CMakeCache.txt
+/CMakeFiles/
+/compile_commands.json
+/cmake_install.cmake
