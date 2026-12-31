@@ -1,20 +1,14 @@
-<h1 align="center">🏷️ BarcodeHub</h1>
+# BarcodeHub
 
-<p align="center">
-  <b>A C++17-based Point of Sale system with barcode scanning, product management, order processing, and billing.</b>
-  <br />
-  Developed as an academic project for Introduction to Software Engineering at FAST-NUCES.
-</p>
+![Scan · EAN-8 barcode  /  Build an order · Check stock  /  Checkout · Record the bill](.github/images/guide.svg)
 
-<p align="center">
-  <img src="https://img.shields.io/badge/C%2B%2B-17-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" />
-  <img src="https://img.shields.io/badge/Qt-6-41CD52?style=for-the-badge&logo=qt&logoColor=white" />
-  <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white" />
-  <img src="https://img.shields.io/badge/CMake-Build%20System-064F8C?style=for-the-badge&logo=cmake&logoColor=white" />
-  <img src="https://img.shields.io/badge/Platform-Windows%20x64-0078D4?style=for-the-badge&logo=windows&logoColor=white" />
-</p>
+BarcodeHub is a C++17 point-of-sale project for the Introduction to Software Engineering course at FAST-NUCES. A Qt 6 desktop interface connects camera scanning, product lookup, a shopping cart and billing. OpenCV handles image processing.
 
----
+## Try a sample product
+
+<img src="data/barcodes/40001029.png" alt="EAN-8 barcode for milk, 40001029" width="240">
+
+Look up **40001029** in the [product catalogue](data/Product.txt). For the first seven digits, the alternating weights 3 and 1 give a total of 21. The final 9 brings the sum to 30, a multiple of ten. The [worked example](docs/increment-2/presentation/ean8-worked-example.md) explains how the decoder uses this check.
 
 ## Reviewer quick start
 
@@ -27,144 +21,26 @@
 
 Use a disposable copy of the sample data for a checkout demonstration. Compare the stock quantity and order history before and after the sale.
 
-## 📌 Project Overview
+## Development milestones
 
-**BarcodeHub** is a C++ desktop application being developed as a barcode-based Point of Sale (POS) system.
+| Increment | Scope | Reference |
+| --- | --- | --- |
+| 1 | Generate and read barcodes. | [Barcode foundation](Project%20Planning/Increment-1.md) |
+| 2 | Scan a product, validate stock, record an order and produce a bill. | [Point of sale](Project%20Planning/Increment-2.md) |
+| 3 · planned | Add product categories, discount rules, manager reporting and extended billing. | [Inventory and reporting plan](Project%20Planning/Increment-3.md) |
 
-The project extends its initial barcode generation and reading capabilities into a GUI-based retail workflow, allowing cashiers to scan products, retrieve product information, manage orders, and generate bills. Later increments add category-based barcodes, inventory management, discounts, and management reports.
+The [changelog](CHANGELOG.md) separates delivered features from planned work.
 
-Developed incrementally, BarcodeHub emphasizes modularity, code quality, and reusability.
+## Source and records
 
----
+| Directory | Responsibility |
+| --- | --- |
+| [Frontend](Frontend/) | Qt windows, actions and camera interface |
+| [Backend](Backend/) | Product, order and billing logic |
+| [Sample data](data/) | Product catalogue, order headers, order lines, bills and barcode images |
+| [Tests](tests/) | Checks for project components |
 
-## ✨ Key Features
-
-### v1.0.0
-
-- 🏷️ Barcode generation for supported six-digit numeric product codes.
-- 📖 Barcode reading functionality.
-- 🖥️ Qt Widgets-based desktop application foundation.
-
-### v2.0.0
-
-- 📷 Camera-based barcode scanning.
-- 📦 Product lookup and description from `Product.txt`.
-- 🛒 Cart and order management.
-- 📊 Product stock validation.
-- 🧾 Automated bill generation.
-- 💳 Cash, card, and wallet payment modes.
-- 📁 File-based product, order, and billing records.
-- 🎨 GUI-based Point of Sale workflow.
-
-### v3.0.0
-
-- 🗂️ Product category management, with the first two barcode digits representing the category.
-- ➕ Manager tools to generate barcodes and to add or edit products.
-- 📦 Inventory view and inventory updates, with stock updated on every order.
-- ✏️ Opening and editing existing orders (paid orders only within 7 days of payment and after manager approval).
-- ⚡ Fast order recording, with easy on-hold and resume.
-- 🧾 Extended bills with bill details, amount received, and balance returned.
-- 🌦️ Seasonal discounts from `Seasons.txt`, plus special discounts of up to 8 percent.
-- 🖨️ Bill printing as PDF.
-- 📈 Management reports: incomplete orders, completed orders, cash sales, all sales, top ten most sold items, and top ten items by remaining stock.
-- 👥 Separate cashier and manager features.
-
----
-
-## 🔄 POS Workflow
-
-The POS workflow consists of four main modules:
-
-1. **Product Management** — Retrieve product information and validate stock.
-2. **Camera & Scanner** — Scan product barcodes using a connected camera.
-3. **Order Management** — Record orders and manage product quantities.
-4. **Billing** — Calculate totals, generate bills, and record payment information.
-
----
-
-## 📄 Data Management
-
-BarcodeHub uses text files to store its records:
-
-| File | Purpose | Increment |
-|---|---|---|
-| `Product.txt` | Product specifications and available stock | 2 (category ID added in 3) |
-| `Order.txt` | Customer and order information | 2 |
-| `OrderDetail.txt` | Products and quantities associated with orders | 2 |
-| `Bill.txt` | Generated bill information and payment status | 2 (extended in 3) |
-| `PCategory.txt` | Product categories (ID, name, acronym) | 3 (planned) |
-| `BillDetail.txt` | Product lines belonging to each bill | 3 (planned) |
-| `Seasons.txt` | Seasonal discount periods and their status | 3 (planned) |
-
-Each record follows the specified field order and uses `#` as its end-of-record marker.
-
----
-
-## 🛠️ Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| **C++17** | Core application logic |
-| **Qt 6 Widgets** | Desktop graphical interface |
-| **OpenCV** | Camera capture and image processing |
-| **CMake** | Build configuration |
-| **MinGW-w64** | Windows C++ compilation |
-| **PowerShell** | Build automation |
-| **Git & GitHub** | Version control and collaboration |
-| **GitHub Actions** | Automated branch synchronization |
-
----
-
-## 📂 Project Structure
-
-```text
-Bar-Code-System-CPP/
-│
-├── Backend/
-│   ├── include/
-│   └── src/
-│
-├── Frontend/
-│   ├── assets/
-│   ├── include/
-│   └── src/
-│
-├── data/
-│   ├── Product.txt
-│   ├── Order.txt
-│   ├── OrderDetail.txt
-│   ├── Bill.txt
-│   ├── PCategory.txt
-│   ├── BillDetail.txt
-│   └── Seasons.txt
-│
-├── Project-Planning/
-├── tests/
-├── .github/
-│
-├── main.cpp
-├── CMakeLists.txt
-├── CMakePresets.json
-├── project.json
-├── CHANGELOG.md
-├── CONTRIBUTORS.md
-├── CONTRIBUTING.md
-├── LICENSE
-└── README.md
-```
-
----
-
-## 📚 Project Documentation
-
-| Document | Description |
-|---|---|
-| [Increment 1](Project-Planning/Increment-1.md) | Barcode generator and reader |
-| [Increment 2](Project-Planning/Increment-2.md) | Point of Sale system |
-| [Increment 3](Project-Planning/Increment-3.md) | Inventory, discounts, reporting, and advanced billing |
-| [Changelog](CHANGELOG.md) | History of notable changes |
-
----
+The sample files use `#` to end a record. Follow one sale across [Order.txt](data/Order.txt), [OrderDetail.txt](data/OrderDetail.txt) and [Bill.txt](data/Bill.txt). Compare the recorded quantities and bill total with the cart from the demo.
 
 ## 🎓 Academic Information
 
@@ -193,18 +69,10 @@ Bar-Code-System-CPP/
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
-Contributions, suggestions, and improvements are welcome.
-
-Please read the [Contributing Guidelines](CONTRIBUTING.md) before making changes to the project.
+Read the [contribution guide](.github/CONTRIBUTING.md) before proposing a change. Include a reproducible test case and the increment it affects.
 
 ---
 
-<p align="center">
-  <b>BarcodeHub</b>
-  <br />
-  Building a practical barcode solution, one increment at a time.
-  <br /><br />
-  <sub>Developed with ❤️ by the BarcodeHub team.</sub>
-</p>
+Forked from [Syntrojex/Barcode-POS-System](https://github.com/Syntrojex/Barcode-POS-System).
