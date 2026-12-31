@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="142" viewBox="0 0 1000 142" role="img" aria-labelledby="title">
+<title id="title">Scan · EAN-8 barcode  /  Build an order · Check stock  /  Checkout · Record the bill</title>
+<rect width="1000" height="142" rx="16" fill="#0e2233"/>
+<path d="M32 1H968" stroke="#85e9bd" stroke-width="2" opacity=".7"/>
+<g transform="translate(34 0)">
+<rect y="41" width="60" height="60" rx="17" fill="#85e9bd" opacity=".1"/>
+<path transform="translate(12 53) scale(1.5)" d="M2 5V19M5 5V19M7 5V19M11 5V19M15 5V19M17 5V19M22 5V19" fill="none" stroke="#85e9bd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Segoe UI, Arial, sans-serif"><text x="79" y="65" font-size="23" font-weight="700" fill="#f6faff">Scan</text>
+<text x="79" y="93" font-size="18" fill="#bbcfdf">EAN-8 barcode</text></g>
+<path d="M287 71H304M297 64L304 71L297 78" fill="none" stroke="#85e9bd" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(362 0)">
+<rect y="41" width="60" height="60" rx="17" fill="#85e9bd" opacity=".1"/>
+<path transform="translate(12 53) scale(1.5)" d="M2 4H5L8 16H19L22 8H6M10 20A1 1 0 1 1 8 20A1 1 0 1 1 10 20M19 20A1 1 0 1 1 17 20A1 1 0 1 1 19 20" fill="none" stroke="#85e9bd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Segoe UI, Arial, sans-serif"><text x="79" y="65" font-size="23" font-weight="700" fill="#f6faff">Build an order</text>
+<text x="79" y="93" font-size="18" fill="#bbcfdf">Check stock</text></g>
+<path d="M287 71H304M297 64L304 71L297 78" fill="none" stroke="#85e9bd" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(690 0)">
+<rect y="41" width="60" height="60" rx="17" fill="#85e9bd" opacity=".1"/>
+<path transform="translate(12 53) scale(1.5)" d="M5 3H14L19 8V21H5Z M14 3V8H19M8 12H16M8 16H14" fill="none" stroke="#85e9bd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Segoe UI, Arial, sans-serif"><text x="79" y="65" font-size="23" font-weight="700" fill="#f6faff">Checkout</text>
+<text x="79" y="93" font-size="18" fill="#bbcfdf">Record the bill</text></g>
+</g>
+</svg>
